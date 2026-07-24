@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft Teste</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+    <header>
+        <div class="img">
+            <img src="imgs/aton-image-1779988890035-removebg-preview.png" alt="" class="imgheader">
+        </div>
+        <nav>
+            <a href="#Home">HOME</a>
+            <a href="#Sobre">SOBRE</a>
+            <a href="#Empresa">EMPRESA</a>
+            <a href="#Ajuda">AJUDA</a>
+        </nav>
+    </header>
+
+    <div class="sections" id="Home">
+        <!-- Avião com rotação contínua baseada no scroll -->
+        <section class="imagem scroll-zoom">
+            <img src="imgs/plane_PNG101255.png" alt="" class="animation rotate-continuous" data-speed="0.15">
+        </section>
+        
+        <!-- Texto com efeito flip -->
+        <section class="imagem2 scroll-flip">
+            <h2>Marítimo</h2>
+        </section>
+        
+        <!-- Navio com zoom -->
+        <section class="imagem3 scroll-zoom">
+            <img src="imgs/naviopngg.png" alt="navio" class="animation2">
+        </section>
+        
+        <!-- Texto com blur to focus -->
+        <section class="imagem4 scroll-blur">
+            <h2>Aéreo</h2>
+        </section>
+    </div>
+
+    <div class="sections2" id="Sobre">
+        <!-- H1 rodando conforme scroll -->
+        <img src="imgs/logo-craft-multi (1).png" alt="CRAFT" class="craft-bg rotate-continuous" data-speed="0.05">
+        
+        <!-- Cards com rotação ao aparecer + delays -->
+        <section class="card1 scroll-rotate delay-1" style="background-image: url('imgs/WhatsApp\ Image\ 2026-07-02\ at\ 15.39.29.jpg');">
+            
+        </section>
+        <section class="card2 scroll-rotate delay-2" style="background-image: url('imgs/Gustavo\ patrao.jpg');">
+            <div class="badge-3d">
+        <span>CEO</span>
+        <p class="name">Gustavo Patrão</p>
+    </div>
+        </section>
+        <section class="card3 scroll-rotate delay-3" style="background-image: url('imgs/IMG_20260131_005442_739.jpg');">
+            
+        </section>
+    </div>
+
+    <!-- Seção EMPRESA (nova) -->
+    <div class="sections2 sections-transparent" id="Empresa">
+        <section class="card1 scroll-diagonal delay-1" style="background-image: url('imgs/IMG_20260611_110249.jpg');">
+          
+        </section>
+        <section class="card2 scroll-diagonal delay-2" style="background-image: url('imgs/48767a05-c504-4f26-8399-e2eaec442b9b.jpg');">
+            
+            
+        </section>
+        <section class="card3 scroll-diagonal delay-3" style="background-image: url('imgs/imagem.jpg');">
+            
+           
+        </section>
+    </div>
+
+    <footer class="scroll-blur" id="Ajuda">
+        <div class="logo">
+            <img src="imgs/logo.png" alt="">
+        </div>
+        <div class="links">
+            <ul>
+                <li><a href="#Home">HOME</a></li>
+                <li><a href="#Sobre">SOBRE</a></li>
+                <li><a href="#">INOVAÇÕES</a></li>
+                <li><a href="#Empresa">EMPRESA</a></li>
+                <li><a href="#Ajuda">AJUDA</a></li>
+            </ul>
+        </div>
+        <div class="icons">
+            <img src="imgs/teams.png" alt="" class="icon-hover">
+            <img src="imgs/teams.png" alt="" class="icon-hover">
+            <img src="imgs/teams.png" alt="" class="icon-hover">
+        </div>
+    </footer>
+
+    <script>
+        // ========== ANIMAÇÕES DE ENTRADA ==========
+        const scrollElements = document.querySelectorAll('.scroll-reveal, .scroll-rotate, .scroll-zoom, .scroll-flip, .scroll-blur, .scroll-diagonal');
+
+        const elementInView = (el) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) * 0.8;
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el)) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        // ========== PARALLAX E ROTAÇÃO CONTÍNUA ==========
+        const parallaxElements = document.querySelectorAll('.parallax-continuous');
+        const rotateElements = document.querySelectorAll('.rotate-continuous');
+
+        const handleParallax = () => {
+            const scrolled = window.pageYOffset;
+
+            // Parallax suave
+            parallaxElements.forEach((el) => {
+                const speed = el.dataset.speed || 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+
+            // Rotação contínua baseada no scroll
+            rotateElements.forEach((el) => {
+                const speed = el.dataset.speed || 0.1;
+                const rotation = scrolled * speed;
+                el.style.transform = `rotate(${rotation}deg)`;
+            });
+        };
+
+        // ========== SCROLL SUAVE COM OFFSET ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight - 20;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ========== LISTENERS OTIMIZADOS ==========
+        handleScrollAnimation();
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    handleScrollAnimation();
+                    handleParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+
+</html>
